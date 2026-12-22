@@ -1,17 +1,17 @@
-const int CPU_RW_PIN   = 48; // CPU output: 1 = read, 0 = write.
-const int CPU_RDY_PIN  = 50; // CPU input: 1 = CPU ready, 0 = CPU paused.
-const int CPU_BE_PIN   = 53; // CPU input: 1 = bus enabled, 0 = bus disabled. Data pins will be floating from CPU side when bus is disabled.
-const int CPU_SYNC_PIN = 23; // CPU output: 1 = fetching instruction, 0 = not fetching instruction.
-const int CLOCK_PIN    = 52; // System clock
+const int CPU_RW_PIN   = 24; // CPU output: 1 = read, 0 = write.
+const int CPU_RDY_PIN  = 29; // CPU input: 1 = CPU ready, 0 = CPU paused.
+const int CPU_BE_PIN   = 26; // CPU input: 1 = bus enabled, 0 = bus disabled. Data pins will be floating from CPU side when bus is disabled.
+const int CPU_SYNC_PIN = 27; // CPU output: 1 = fetching instruction, 0 = not fetching instruction.
+const int CLOCK_PIN    = 28; // System clock
 
-const int EEPROM_WE_BAR = 27; // EEPROM input: 1 = write-disabled, 0 = write-enabled. A rising edge on this pin while output is disabled writes to the EEPROM.
-const int EEPROM_OE_BAR = 25; // EEPROM input: 1 = output-disabled, 0 = output-enabled.
-const int EEPROM_CE     = 30; // EEPROM input: 1 = chip-enabled, 0 = chip-disabled. Note: the actual EEPROM CE pin is inverted, but the Arduino pin is connected through an inverter.
+const int EEPROM_WE_BAR = 25; // EEPROM input: 1 = write-disabled, 0 = write-enabled. A rising edge on this pin while output is disabled writes to the EEPROM.
+const int EEPROM_OE_BAR = 23; // EEPROM input: 1 = output-disabled, 0 = output-enabled.
+const int EEPROM_CE     = 36; // EEPROM input: 1 = chip-enabled, 0 = chip-disabled. Note: the actual EEPROM CE pin is inverted, but the Arduino pin is connected through an inverter.
 
 // highest bit first
-const int CPU_ADDR_PINS[]    = {30, 28, 26, 24, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51};
-const int EEPROM_ADDR_PINS[] = {28, 26, 24, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51};
-const int IO_PINS[]          = {32, 34, 36, 38, 40, 42, 44, 46};
+const int CPU_ADDR_PINS[]    = {36, 34, 32, 30, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53};
+const int EEPROM_ADDR_PINS[] = {34, 32, 30, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53};
+const int IO_PINS[]          = {38, 40, 42, 44, 46, 48, 50, 52};
 
 // By default, we'll assume we're in normal operation mode, i.e. running 
 // clock cycles and reading the address and data lines. However, if the
