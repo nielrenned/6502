@@ -1,5 +1,7 @@
 ; BIOS
 
+  .include "zp.s"
+
 PORTB = $6000
 PORTA = $6001
 DDR_B = $6002
