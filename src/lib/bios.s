@@ -1,6 +1,7 @@
 ; BIOS
 
   .include "zp.s"
+  .include "math.s"
 
 PORTB = $6000
 PORTA = $6001
@@ -112,50 +113,50 @@ lcd_print_string:
 
 ; Print the contents of A16 at the cursor, interpreted as an unsigned integer
 ; Clobbers A16 and B16
-; lcd_print_u16:
-;   lda #10
-;   sta B16
-;   lda #0
-;   sta B16 + 1
-;   sta DEC_DIGITS ; Reset digit string
-; .digit_loop:
-;   jsr divmod16
+lcd_print_u16:
+  lda #10
+  sta B16
+  lda #0
+  sta B16 + 1
+  sta DEC_DIGITS ; Reset digit string
+.digit_loop:
+  jsr divmod16
 
-;   lda R16
-;   clc
-;   adc #"0"
-;   jsr push_char
+  lda R16
+  clc
+  adc #"0"
+  jsr push_char
 
-;   mov16 Q16, A16 ; put quotient back in A
+  mov16 Q16, A16 ; put quotient back in A
 
-;   lda A16
-;   ora A16 + 1
-;   bne .digit_loop ; branch if the quotient is not zero 
+  lda A16
+  ora A16 + 1
+  bne .digit_loop ; branch if the quotient is not zero 
   
-;   print_string DEC_DIGITS
-;   rts
+  print_string DEC_DIGITS
+  rts
 
-; ; Print the contents of A16 at the cursor, interpreted as a signed integer
-; ; Clobbers A16 and B16
-; lcd_print_s16:
-;   ; Check if sign bit is set
-;   lda A16 + 1
-;   bpl .positive
+; Print the contents of A16 at the cursor, interpreted as a signed integer
+; Clobbers A16 and B16
+lcd_print_s16:
+  ; Check if sign bit is set
+  lda A16 + 1
+  bpl .positive
 
-;   ; If negative, negate A, print a hyphen, and then print the positive version
-;   eor #$ff
-;   sta A16 + 1 ; invert high byte of A16
+  ; If negative, negate A, print a hyphen, and then print the positive version
+  eor #$ff
+  sta A16 + 1 ; invert high byte of A16
 
-;   lda A16
-;   eor #$ff    ; invert low byte of A16
-;   inc16 A16   ; add 1 to A16 (2s complement)
+  lda A16
+  eor #$ff    ; invert low byte of A16
+  inc16 A16   ; add 1 to A16 (2s complement)
 
-;   lda #"-"
-;   jsr lcd_print_char
+  lda #"-"
+  jsr lcd_print_char
 
-; .positive
-;   jsr lcd_print_u16
-;   rts
+.positive
+  jsr lcd_print_u16
+  rts
 
 
 ; Add the character in the A register to the beginning of the null-terminated string
